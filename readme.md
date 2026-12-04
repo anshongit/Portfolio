@@ -14,4 +14,4 @@ streamlit run app.py
 | Name, links, headline, projects, skills, certs | `data.py` |
 | About text and project details | `content/*.md` |
 | Colours and fonts | `assets/style.css` |
-| Resume download button | put a PDF at `assets/resume.pdf` |
+| Resume download button | PDF at `assets/resume.pdf` |

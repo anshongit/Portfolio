@@ -87,4 +87,4 @@ if resume.exists():
 if PROFILE["show_phone"]:
     st.write(f"Phone: {PROFILE['phone']}")
 
-html(f'<p class="foot">{escape(PROFILE["location"])}. Built with Python and Streamlit.</p>')
+# html(f'<p class="foot">{escape(PROFILE["location"])}. Built with Python and Streamlit.</p>')

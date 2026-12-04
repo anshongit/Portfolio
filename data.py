@@ -3,7 +3,7 @@
 PROFILE = {
     "name": "Ansh Kumar",
     "headline": "Turning raw data into decisions people can act on.",
-    "tagline": "B.Tech CSE student in Haridwar. Python, SQL and BI tools for the analysis, Figma and Android for making the results easy to use.",
+    "tagline": "B.Tech CSE student in Haridwar. Python, SQL and Tableau for the analysis, Figma and Android for making the results easy to use.",
     "location": "Haridwar, Uttarakhand, India",
     "email": "anshkumar8041@gmail.com",
     "linkedin": "https://www.linkedin.com/in/ansh-kumar-9b9000303",
@@ -45,8 +45,8 @@ PROJECTS = [
         "repo": "",
     },
     {
-        "slug": "ui-ux-web-designs",
-        "title": "UI/UX Web Page Designs",
+        "slug": "tourist_destinations_website_design",
+        "title": "Tourist destinations website design",
         "period": "May 2026",
         "role": "Design practice",
         "summary": "Multiple web pages designed in Figma by applying modern UI/UX principles.",
