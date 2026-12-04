@@ -9,7 +9,7 @@ from data import CERTS, EDUCATION, PROFILE, PROJECTS, SKILLS
 ROOT = Path(__file__).parent
 st.set_page_config(
     page_title=f"{PROFILE['name']} | Portfolio",
-    page_icon="📊",
+    page_icon="🪐",
     layout="centered",
     initial_sidebar_state="expanded",
 )
