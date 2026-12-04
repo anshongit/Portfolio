@@ -3,7 +3,7 @@
 Built with Python, Markdown and Streamlit.
 
 # Portfolio
-[Ansh's Portfolio]([text](https://ansh-kumar.streamlit.app/))
+[Ansh's Portfolio](https://ansh-kumar.streamlit.app/)
 
 ## improvment to be done later
 | What | Where |

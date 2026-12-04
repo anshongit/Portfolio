@@ -21,7 +21,7 @@ PROJECTS = [
         "role": "Team lead, 7th-semester mini project (team of 4)",
         "summary": "A live web app that estimates education costs and loan repayments, built in Python and Streamlit.",
         "stack": ["Python", "Streamlit", "Git", "GitHub", "Streamlit Community Cloud"],
-        "live": "",
+        "live": "https://anshongit-education-cost-calculator-app-dmuke2.streamlit.app/",
         "repo": "",
     },
     {
