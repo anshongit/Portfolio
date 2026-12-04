@@ -142,7 +142,6 @@ html(
 html('<h2 id="contact" class="sec">Contact</h2>')
 st.write("Hiring for a data analyst or data science internship? Email is the fastest way to reach me.")
 html(pills)
-# resume_button("dl_bottom")
 if PROFILE["show_phone"]:
     st.write(f"Phone: {PROFILE['phone']}")
 
