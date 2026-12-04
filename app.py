@@ -63,8 +63,7 @@ html(
     f'<p class="tag">{escape(PROFILE["tagline"])}</p>'
     '<svg class="spark" viewBox="0 0 240 44" role="img" aria-label="Rising trend line">'
     '<polyline points="2,38 32,31 62,34 92,22 122,25 152,14 182,17 212,6"/>'
-    '<circle cx="212" cy="6" r="5"/></svg>'
-    '<p><a class="btn" href="#projects" target="_self">See my projects</a></p></section>'
+    '<circle cx="212" cy="6" r="5"/></svg></section>'
 )
 
 # ---------- about ----------
