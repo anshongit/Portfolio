@@ -48,7 +48,8 @@ with st.sidebar:
     )
     html(
         f'<div class="brand"><div class="brand-name">{escape(PROFILE["name"])}</div>'
-        '<div class="brand-role">Data analytics, Python and UI/UX</div></div>'
+        '<div class="brand-role">Data Analyst & An Aspiring Data Scientist</div>'
+        '<div class="brand-sub">B.Tech CSE student</div></div>'
         f'<nav class="side-nav" aria-label="Sections">{links}</nav>'
         '<div class="side-links">'
         f'<a href="{PROFILE["github"]}" target="_blank" rel="noopener">GitHub</a>'
