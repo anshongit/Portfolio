@@ -2,13 +2,10 @@
 
 Built with Python, Markdown and Streamlit.
 
-## Run locally
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
+# Portfolio
+[Ansh's Portfolio]([text](https://ansh-kumar.streamlit.app/))
 
-## Edit
+## improvment to be done later
 | What | Where |
 |---|---|
 | Name, links, headline, projects, skills, certs | `data.py` |
