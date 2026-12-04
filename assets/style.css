@@ -4,7 +4,7 @@ html,[data-testid="stMain"]{scroll-behavior:smooth}
 [id]{scroll-margin-top:5rem}
 .stApp{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif}
 #MainMenu,footer,[data-testid="stSidebar"],[data-testid="stSidebarCollapsedControl"],[data-testid="stExpandSidebarButton"],[data-testid="stDecoration"],[data-testid="stToolbar"]{display:none!important}
-[data-testid="stHeader"]{background:transparent;height:0}
+[data-testid="stHeader"]{background:transparent;height:0;pointer-events:none}
 .block-container{max-width:1100px;padding:0 1.5rem 6rem!important}
 h1,h2,h3,h4{font-family:'Inter',sans-serif;color:var(--ink)}
 p{color:var(--muted);line-height:1.7}
@@ -27,6 +27,15 @@ p{color:var(--muted);line-height:1.7}
 .pill svg{width:16px;height:16px}
 .stApp a.pill:hover,.stApp a.pill:focus-visible{color:var(--accent);border-color:var(--accent);transform:translateY(-2px);outline:none}
 .sec{margin:5rem 0 1.4rem;font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
+.st-key-project-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.st-key-project-grid>[data-testid="stLayoutWrapper"]:has(.st-key-project-education-cost-calculator){grid-column:span 2;grid-row:span 2}
+.st-key-project-grid>[data-testid="stLayoutWrapper"]{height:100%}
+.st-key-project-grid>[data-testid="stLayoutWrapper"]>[data-testid="stVerticalBlock"]{height:100%;display:flex;flex-direction:column}
+.st-key-project-grid>[data-testid="stLayoutWrapper"]>[data-testid="stVerticalBlock"]>[data-testid="stElementContainer"]:has(.pcard){flex:1;display:flex}
+.st-key-project-grid [data-testid="stMarkdown"]{display:flex;flex:1}
+.st-key-project-grid [data-testid="stMarkdown"]>div{height:100%;width:100%;align-self:stretch;display:flex;align-items:stretch!important}
+.st-key-project-grid .stMarkdownContainer,.st-key-project-grid .pcard{height:100%}
+.st-key-project-grid [data-testid="stExpander"]{margin-top:1rem}
 .card,.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.3rem;transition:all .2s ease}
 .card:hover,.tile:hover{transform:translateY(-3px);border-color:rgba(59,130,246,.55)}
 .pmeta{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.6rem;color:var(--muted);font-size:.8rem}
@@ -34,6 +43,11 @@ p{color:var(--muted);line-height:1.7}
 .pcard h3{margin:.1rem 0 .6rem;font-size:1.25rem;font-weight:600}
 .prob{margin:.35rem 0;font-size:.95rem}
 .prob b{color:var(--ink);font-weight:600;margin-right:.4rem}
+.featured-preview{display:block;width:100%;height:auto;max-height:15rem;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:10px;margin:.8rem 0 0}
+.project-highlights{margin-top:.7rem}
+.project-highlights h4{margin:0;font-size:.9rem;font-weight:600;color:var(--ink)}
+.project-highlights ul{margin:.3rem 0 0;padding-left:1.15rem;color:var(--muted);font-size:.88rem;line-height:1.5}
+.project-highlights li+li{margin-top:.2rem}
 .tag{display:inline-block;margin:.5rem .4rem 0 0;padding:.2rem .55rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:#D4D4D8;font-size:.78rem}
 .acts{display:flex;gap:.6rem;margin-top:1rem}
 .stApp a.act{padding:.45rem .9rem;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:500;transition:all .2s ease}
@@ -55,4 +69,6 @@ p{color:var(--muted);line-height:1.7}
 @media (max-width:900px){.bento{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:800px){.cred{grid-template-columns:1fr}}
 @media (max-width:560px){.bento{grid-template-columns:1fr}.span2{grid-column:auto}}
+@media (max-width:900px){.st-key-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.st-key-project-grid>[data-testid="stLayoutWrapper"]:has(.st-key-project-education-cost-calculator){grid-column:span 2;grid-row:auto}}
+@media (max-width:560px){.st-key-project-grid{grid-template-columns:1fr}.st-key-project-grid>[data-testid="stLayoutWrapper"]:has(.st-key-project-education-cost-calculator){grid-column:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

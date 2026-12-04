@@ -1,3 +1,4 @@
+import base64
 from html import escape
 from pathlib import Path
 
@@ -6,7 +7,7 @@ import streamlit as st
 from data import CERTS, EDUCATION, METRICS, PROFILE, PROJECTS, SKILLS
 
 ROOT = Path(__file__).parent
-st.set_page_config(page_title=f"{PROFILE['name']} | Portfolio", page_icon="📊", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title=f"{PROFILE['name']} | Portfolio", page_icon="🪐", layout="wide", initial_sidebar_state="collapsed")
 
 
 def read(rel: str) -> str:
@@ -22,6 +23,11 @@ def tags(items) -> str:
     return "".join(f'<span class="tag">{escape(i)}</span>' for i in items)
 
 
+def image_data_uri(rel: str) -> str:
+    image = base64.b64encode((ROOT / rel).read_bytes()).decode("ascii")
+    return f"data:image/png;base64,{image}"
+
+
 html(f"<style>{read('assets/style.css')}</style>")
 
 ICONS = {
@@ -34,14 +40,12 @@ pills = '<div class="pills">' + "".join(
     f'<a class="pill" href="{u}" target="_blank" rel="noopener">{ICONS[n]}{n}</a>' for n, u in SOCIAL
 ) + "</div>"
 
-resume = ROOT / "assets" / "resume.pdf"
+resume = ROOT / "assets" / "Ansh_Kumar_Resume_v2.pdf"
 
 
 def resume_button(key: str) -> None:
     if resume.exists():
-        st.download_button("Download Resume", resume.read_bytes(), file_name="Ansh_Kumar_Resume.pdf", mime="application/pdf", key=key)
-    else:
-        st.link_button("Email me", f"mailto:{PROFILE['email']}")
+        st.download_button("Resume", resume.read_bytes(), file_name="Ansh_Kumar_Resume.pdf", mime="application/pdf", key=key)
 
 
 # ---------- top bar ----------
@@ -58,34 +62,53 @@ with right:
 
 # ---------- hero ----------
 html(
-    f'<section id="top" class="hero"><p class="eyebrow">{escape(PROFILE["role"])}</p>'
-    f'<h1>{escape(PROFILE["headline"])}</h1><p class="bio">{escape(PROFILE["bio"])}</p>{pills}</section>'
+    f'<section id="top" class="hero"><p>{escape(PROFILE["name"])}</p><p class="eyebrow">{escape(PROFILE["role"])}</p>'
+    f'<h1>{escape(PROFILE["headline"])}</h1><p class="bio">{escape(PROFILE["bio"])}</p>'
+    f'<div class="acts"><a class="act primary" href="mailto:{escape(PROFILE["email"])}">Contact me</a></div></section>'
 )
 
 # ---------- projects ----------
 html('<h2 id="projects" class="sec">Projects</h2>')
-for i in range(0, len(PROJECTS), 2):
-    for col, p in zip(st.columns(2, gap="medium"), PROJECTS[i : i + 2]):
-        with col:
-            acts = ""
-            if p["live"]:
-                acts += f'<a class="act primary" href="{p["live"]}" target="_blank" rel="noopener">Live Demo</a>'
-            if p["repo"]:
-                acts += f'<a class="act" href="{p["repo"]}" target="_blank" rel="noopener">GitHub Repo</a>'
-            if p.get("design"):
-                acts += f'<a class="act primary" href="{p["design"]}" target="_blank" rel="noopener">View Design</a>'
-            actions = f'<div class="acts">{acts}</div>' if acts else ""
-            html(
-                f'<article class="card pcard"><div class="pmeta"><span class="mono">{escape(p["period"])}</span>'
-                f'<span class="badge">{escape(p["metric"])}</span></div><h3>{escape(p["title"])}</h3>'
-                f'<p class="prob"><b>Problem</b>{escape(p["problem"])}</p>'
-                f'<p class="prob"><b>Impact</b>{escape(p["result"])}</p>'
-                f'<div>{tags(p["stack"])}</div>{actions}</article>'
-            )
-            body = read(f"content/projects/{p['slug']}.md")
-            if body:
-                with st.expander("Read the details"):
-                    st.markdown(body)
+
+def render_project(p, featured: bool = False) -> None:
+    acts = ""
+    if p["live"]:
+        acts += f'<a class="act primary" href="{p["live"]}" target="_blank" rel="noopener">Live Demo</a>'
+    if p["repo"]:
+        acts += f'<a class="act" href="{p["repo"]}" target="_blank" rel="noopener">GitHub Repo</a>'
+    if p.get("design"):
+        acts += f'<a class="act primary" href="{p["design"]}" target="_blank" rel="noopener">View Design</a>'
+    actions = f'<div class="acts">{acts}</div>' if acts else ""
+    featured_class = " featured" if featured else ""
+    preview = ""
+    if featured and p.get("preview"):
+        preview = (
+            f'<img class="featured-preview" src="{image_data_uri(p["preview"])}" '
+            f'alt="{escape(p["title"])} app showing education costs, loan affordability, and repayment charts">'
+        )
+    highlights = p.get("highlights", [])
+    highlight_list = "".join(f"<li>{escape(item)}</li>" for item in highlights)
+    highlight_block = (
+        f'<div class="project-highlights"><h4>Highlights</h4><ul>{highlight_list}</ul></div>'
+        if highlight_list else ""
+    )
+    html(
+        f'<article class="card pcard{featured_class}"><div class="pmeta"><span class="mono">{escape(p["period"])}</span>'
+        f'<span class="badge">{escape(p["metric"])}</span></div><h3>{escape(p["title"])}</h3>'
+        f'<p class="prob"><b>Problem</b>{escape(p["problem"])}</p>'
+        f'<p class="prob"><b>Impact</b>{escape(p["result"])}</p>'
+        f'{preview}{highlight_block}<div>{tags(p["stack"])}</div>{actions}</article>'
+    )
+    body = read(f"content/projects/{p['slug']}.md")
+    if body:
+        with st.expander("Read the details"):
+            st.markdown(body)
+
+
+with st.container(key="project-grid"):
+    for i, project in enumerate(PROJECTS):
+        with st.container(key=f"project-{project['slug']}"):
+            render_project(project, featured=i == 0)
 
 # ---------- skills (bento) ----------
 def skill_tile(g: str) -> str:

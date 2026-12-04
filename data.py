@@ -3,7 +3,7 @@
 PROFILE = {
     "name": "Ansh Kumar",
     "role": "B.Tech CSE student, Haridwar",
-    "headline": "Aspiring Data Analyst building dashboards and tools people can act on.",
+    "headline": "Data Analyst building dashboards and tools people can act on & an aspiring Data Scientist.",
     "bio": "I clean and analyze data with Python, SQL and Tableau, then design the interface so the result is easy to read. Currently building my machine learning foundation with PyTorch.",
     "location": "Haridwar, Uttarakhand, India",
     "email": "anshkumar8041@gmail.com",
@@ -17,10 +17,18 @@ PROFILE = {
 PROJECTS = [
     {
         "slug": "education-cost-calculator", "title": "Education Cost Calculator",
-        "period": "Nov 2026", "metric": "Team of 4 · Live",
+        "period": "Nov 2026", "metric": "Team Lead · Live",
         "problem": "Estimating what an education costs and how a loan for it is repaid is hard to do by hand.",
         "result": "A live Streamlit app, led by me, with the loan logic kept separate from the interface so it is easy to update.",
-        "stack": ["Python", "Streamlit", "Git", "GitHub"], "live": "", "repo": "",
+        "stack": ["Python", "Streamlit", "Git", "GitHub"],
+        "highlights": [
+            "Includes course and grace-period interest in the estimated total education cost.",
+            "Checks monthly EMI against expected starting salary and surfaces affordability warnings.",
+            "Visualizes the cost breakdown and loan balance, with a month-by-month CSV schedule.",
+        ],
+        "preview": "assets/education-cost-calculator.png",
+        "live": "https://anshongit-education-cost-calculator-app-dmuke2.streamlit.app/",
+        "repo": "https://github.com/anshongit/Education-Cost-Calculator",
     },
     {
         "slug": "analytical-user-dashboard", "title": "Analytical User Dashboard",
@@ -30,7 +38,7 @@ PROJECTS = [
         "stack": ["Tableau", "Excel", "SQL"], "live": "", "repo": "",
     },
     {
-        "slug": "shoppinglistapp", "title": "ShoppingListApp",
+        "slug": "shoppinglistapp", "title": "Shopping List App",
         "period": "2026", "metric": "Completed",
         "problem": "Keeping a shopping list on your phone.",
         "result": "A complete native Android app, designed and built end to end.",
