@@ -121,7 +121,7 @@ if resume.exists():
 if PROFILE["show_phone"]:
     st.write(f"Phone: {PROFILE['phone']}")
 
-html(f'<p class="foot">{escape(PROFILE["location"])}. Built with Python and Streamlit.</p><div class="endspace"></div>')
+# html(f'<p class="foot">{escape(PROFILE["location"])}. Built with Python and Streamlit.</p><div class="endspace"></div>')
 
 # ---------- highlight the current section in the sidebar while scrolling ----------
 components.html(
