@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap');
+:root{--paper:#F2F5F7;--ink:#13233A;--muted:#52627A;--accent:#0E7C7B;--mark:#E8A33D;--line:#C5D0DB}
+.stApp{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif}
+#MainMenu,footer,header{visibility:hidden}
+.block-container{max-width:760px;padding-top:1.5rem;padding-bottom:4rem}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;color:var(--ink);letter-spacing:-0.01em}
+p,li{line-height:1.65;max-width:68ch}
+.nav{display:flex;flex-wrap:wrap;gap:1.4rem;padding-bottom:.9rem;border-bottom:1px solid var(--line)}
+.nav a{color:var(--muted);text-decoration:none;font-weight:500}
+.nav a:hover,.nav a:focus-visible{color:var(--accent);outline:2px solid var(--accent);outline-offset:3px}
+.hero{padding:3.5rem 0 2rem}
+.hero .name{color:var(--muted);font-weight:500;margin:0 0 .6rem}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.08;margin:0 0 1rem;padding:0;font-weight:700}
+.hero .tag{font-size:1.1rem;color:var(--muted);margin-bottom:1.6rem}
+.spark{width:min(100%,320px);height:auto}
+.spark polyline{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.spark circle{fill:var(--mark)}
+.sec{padding-top:2.2rem}
+.proj{border-left:4px solid var(--accent);padding:.2rem 0 .2rem 1.1rem;margin:1.8rem 0 .4rem}
+.proj h3{margin:0;padding:0;font-size:1.35rem}
+.proj .meta{color:var(--muted);font-size:.92rem;margin:.2rem 0 .5rem}
+.proj p{margin:.3rem 0 .6rem}
+.chip{display:inline-block;margin:0 .4rem .4rem 0;padding:.15rem .6rem;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.85rem}
+.skillgrp{margin:.9rem 0 .3rem;font-family:'Bricolage Grotesque',sans-serif;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.row span:last-child{color:var(--muted);white-space:nowrap}
+.row small{display:block;color:var(--muted)}
+.foot{margin-top:3rem;color:var(--muted);font-size:.88rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
