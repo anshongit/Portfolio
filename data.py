@@ -3,7 +3,7 @@
 PROFILE = {
     "name": "Ansh Kumar",
     "headline": "Turning raw data into decisions people can act on.",
-    "tagline": "B.Tech CSE student in Haridwar. Python, SQL and Tableau for the analysis, Figma and Android for making the results easy to use.",
+    "tagline": "B.Tech CSE student. Python, SQL and Tableau for the analysis, Figma and Android for making the results easy to use.",
     "location": "Haridwar, Uttarakhand, India",
     "email": "anshkumar8041@gmail.com",
     "linkedin": "https://www.linkedin.com/in/ansh-kumar-9b9000303",
