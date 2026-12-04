@@ -2,17 +2,11 @@ from html import escape
 from pathlib import Path
 
 import streamlit as st
-import streamlit.components.v1 as components
 
-from data import CERTS, EDUCATION, PROFILE, PROJECTS, SKILLS
+from data import CERTS, EDUCATION, METRICS, PROFILE, PROJECTS, SKILLS
 
 ROOT = Path(__file__).parent
-st.set_page_config(
-    page_title=f"{PROFILE['name']} | Portfolio",
-    page_icon="🪐",
-    layout="centered",
-    initial_sidebar_state="expanded",
-)
+st.set_page_config(page_title=f"{PROFILE['name']} | Portfolio", page_icon="📊", layout="wide", initial_sidebar_state="collapsed")
 
 
 def read(rel: str) -> str:
@@ -20,127 +14,113 @@ def read(rel: str) -> str:
     return p.read_text(encoding="utf-8") if p.exists() else ""
 
 
-def chips(items) -> str:
-    return "".join(f'<span class="chip">{escape(i)}</span>' for i in items)
-
-
 def html(s: str) -> None:
     st.markdown(s, unsafe_allow_html=True)
 
 
+def tags(items) -> str:
+    return "".join(f'<span class="tag">{escape(i)}</span>' for i in items)
+
+
 html(f"<style>{read('assets/style.css')}</style>")
 
-NAV = [
-    ("home", "Home"),
-    ("about", "About"),
-    ("projects", "Projects"),
-    ("skills", "Skills"),
-    ("certs", "Certifications"),
-    ("education", "Education"),
-    ("contact", "Contact"),
-]
+ICONS = {
+    "GitHub": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+    "LinkedIn": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
+    "Email": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+}
+SOCIAL = [("GitHub", PROFILE["github"]), ("LinkedIn", PROFILE["linkedin"]), ("Email", f"mailto:{PROFILE['email']}")]
+pills = '<div class="pills">' + "".join(
+    f'<a class="pill" href="{u}" target="_blank" rel="noopener">{ICONS[n]}{n}</a>' for n, u in SOCIAL
+) + "</div>"
 
-# ---------- sidebar ----------
-with st.sidebar:
-    links = "".join(
-        f'<a href="#{i}" target="_self"{" class=active" if i == "home" else ""}>{escape(label)}</a>'
-        for i, label in NAV
-    )
+resume = ROOT / "assets" / "resume.pdf"
+
+
+def resume_button(key: str) -> None:
+    if resume.exists():
+        st.download_button("Download Resume", resume.read_bytes(), file_name="Ansh_Kumar_Resume.pdf", mime="application/pdf", key=key)
+    else:
+        st.link_button("Email me", f"mailto:{PROFILE['email']}")
+
+
+# ---------- top bar ----------
+initials = "".join(w[0] for w in PROFILE["name"].split()).upper()
+left, right = st.columns([5, 1.4])
+with left:
     html(
-        f'<div class="brand"><div class="brand-name">{escape(PROFILE["name"])}</div>'
-        '<div class="brand-role">Data Analyst & An Aspiring Data Scientist</div>'
-        '<div class="brand-sub">B.Tech CSE student</div></div>'
-        f'<nav class="side-nav" aria-label="Sections">{links}</nav>'
-        '<div class="side-links">'
-        f'<a href="{PROFILE["github"]}" target="_blank" rel="noopener">GitHub</a>'
-        f'<a href="{PROFILE["linkedin"]}" target="_blank" rel="noopener">LinkedIn</a>'
-        f'<a href="mailto:{PROFILE["email"]}">Email</a></div>'
+        f'<nav class="topnav" aria-label="Sections"><a class="logo" href="#top">{initials}</a>'
+        '<a href="#projects">Projects</a><a href="#skills">Skills</a>'
+        '<a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>'
     )
+with right:
+    resume_button("dl_top")
 
-# ---------- home ----------
+# ---------- hero ----------
 html(
-    f'<section id="home" class="hero"><p class="name">{escape(PROFILE["name"])}</p>'
-    f'<h1>{escape(PROFILE["headline"])}</h1>'
-    f'<p class="tag">{escape(PROFILE["tagline"])}</p>'
-    '<svg class="spark" viewBox="0 0 240 44" role="img" aria-label="Rising trend line">'
-    '<polyline points="2,38 32,31 62,34 92,22 122,25 152,14 182,17 212,6"/>'
-    '<circle cx="212" cy="6" r="5"/></svg></section>'
+    f'<section id="top" class="hero"><p class="eyebrow">{escape(PROFILE["role"])}</p>'
+    f'<h1>{escape(PROFILE["headline"])}</h1><p class="bio">{escape(PROFILE["bio"])}</p>{pills}</section>'
 )
 
-# ---------- about ----------
-html('<div class="gap"></div>')
-st.header("About", anchor="about")
-st.markdown(read("content/about.md"))
-
 # ---------- projects ----------
-html('<div class="gap"></div>')
-st.header("Projects", anchor="projects")
-for p in PROJECTS:
-    html(
-        f'<div class="proj"><h3>{escape(p["title"])}</h3>'
-        f'<p class="meta">{escape(p["role"])}, {escape(p["period"])}</p>'
-        f'<p>{escape(p["summary"])}</p>{chips(p["stack"])}</div>'
+html('<h2 id="projects" class="sec">Projects</h2>')
+for i in range(0, len(PROJECTS), 2):
+    for col, p in zip(st.columns(2, gap="medium"), PROJECTS[i : i + 2]):
+        with col:
+            acts = ""
+            if p["live"]:
+                acts += f'<a class="act primary" href="{p["live"]}" target="_blank" rel="noopener">Live Demo</a>'
+            if p["repo"]:
+                acts += f'<a class="act" href="{p["repo"]}" target="_blank" rel="noopener">GitHub Repo</a>'
+            if p.get("design"):
+                acts += f'<a class="act primary" href="{p["design"]}" target="_blank" rel="noopener">View Design</a>'
+            actions = f'<div class="acts">{acts}</div>' if acts else ""
+            html(
+                f'<article class="card pcard"><div class="pmeta"><span class="mono">{escape(p["period"])}</span>'
+                f'<span class="badge">{escape(p["metric"])}</span></div><h3>{escape(p["title"])}</h3>'
+                f'<p class="prob"><b>Problem</b>{escape(p["problem"])}</p>'
+                f'<p class="prob"><b>Impact</b>{escape(p["result"])}</p>'
+                f'<div>{tags(p["stack"])}</div>{actions}</article>'
+            )
+            body = read(f"content/projects/{p['slug']}.md")
+            if body:
+                with st.expander("Read the details"):
+                    st.markdown(body)
+
+# ---------- skills (bento) ----------
+def skill_tile(g: str) -> str:
+    return f'<div class="tile span2"><h4>{escape(g)}</h4>{tags(SKILLS[g])}</div>'
+
+
+def metric_tile(i: int) -> str:
+    n, label = METRICS[i]
+    return f'<div class="tile metric"><div class="num mono">{escape(n)}</div><div class="mlabel">{escape(label)}</div></div>'
+
+
+bento = [skill_tile("Languages"), metric_tile(0), metric_tile(1), skill_tile("Data & ML"),
+         skill_tile("Web & Mobile"), skill_tile("Tools & Cloud"), metric_tile(2), metric_tile(3)]
+html('<h2 id="skills" class="sec">Skills</h2><div class="bento">' + "".join(bento) + "</div>")
+
+# ---------- credentials ----------
+def rows(items) -> str:
+    return "".join(
+        f'<div class="row"><span>{escape(a)}<small>{escape(b)}</small></span><span class="mono">{escape(c)}</span></div>'
+        for a, b, c in items
     )
-    body = read(f"content/projects/{p['slug']}.md")
-    if body:
-        with st.expander("Read the details"):
-            st.markdown(body)
-    plinks = [(k, l) for k, l in (("Open live app", p["live"]), ("View code", p["repo"])) if l]
-    for col, (label, url) in zip(st.columns(max(len(plinks), 1) + 2)[: len(plinks)], plinks):
-        col.link_button(label, url)
 
-# ---------- skills ----------
-html('<div class="gap"></div>')
-st.header("Skills", anchor="skills")
-for group, items in SKILLS.items():
-    html(f'<div class="skillgrp">{escape(group)}</div>{chips(items)}')
 
-# ---------- certifications ----------
-html('<div class="gap"></div>')
-st.header("Certifications", anchor="certs")
-for title, issuer, when in CERTS:
-    html(f'<div class="row"><span>{escape(title)}<small>{escape(issuer)}</small></span><span>{escape(when)}</span></div>')
-
-# ---------- education ----------
-html('<div class="gap"></div>')
-st.header("Education", anchor="education")
-for degree, school, when in EDUCATION:
-    html(f'<div class="row"><span>{escape(degree)}<small>{escape(school)}</small></span><span>{escape(when)}</span></div>')
+html(
+    '<h2 id="credentials" class="sec">Credentials</h2><div class="cred">'
+    f'<div class="card"><h4>Certifications</h4>{rows(CERTS)}</div>'
+    f'<div class="card"><h4>Education</h4>{rows(EDUCATION)}</div></div>'
+)
 
 # ---------- contact ----------
-html('<div class="gap"></div>')
-st.header("Contact", anchor="contact")
+html('<h2 id="contact" class="sec">Contact</h2>')
 st.write("Hiring for a data analyst or data science internship? Email is the fastest way to reach me.")
-cols = st.columns(4)
-cols[0].link_button("Email me", f"mailto:{PROFILE['email']}")
-cols[1].link_button("LinkedIn", PROFILE["linkedin"])
-cols[2].link_button("GitHub", PROFILE["github"])
-resume = ROOT / "assets" / "resume.pdf"
-if resume.exists():
-    cols[3].download_button("Download resume", resume.read_bytes(), file_name="Ansh_Kumar_Resume.pdf", mime="application/pdf")
+html(pills)
+resume_button("dl_bottom")
 if PROFILE["show_phone"]:
     st.write(f"Phone: {PROFILE['phone']}")
 
-# html(f'<p class="foot">{escape(PROFILE["location"])}. Built with Python and Streamlit.</p><div class="endspace"></div>')
-
-# ---------- highlight the current section in the sidebar while scrolling ----------
-components.html(
-    """<script>
-setTimeout(function(){try{
-  var d=window.parent.document;
-  var links=[].slice.call(d.querySelectorAll('.side-nav a'));
-  var main=d.querySelector('[data-testid="stMain"]')||d.querySelector('section.main');
-  if(!links.length||!main)return;
-  function update(){
-    var cur=links[0];
-    links.forEach(function(a){
-      var el=d.getElementById(a.getAttribute('href').slice(1));
-      if(el&&el.getBoundingClientRect().top<180)cur=a;
-    });
-    links.forEach(function(a){a.classList.toggle('active',a===cur);});
-  }
-  main.addEventListener('scroll',update,{passive:true});update();
-}catch(e){}},400);
-</script>""",
-    height=0,
-)
+# html(f'<p class="foot">{escape(PROFILE["location"])}. Built with Python and Streamlit.</p>')

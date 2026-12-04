@@ -2,66 +2,73 @@
 
 PROFILE = {
     "name": "Ansh Kumar",
-    "headline": "Turning raw data into decisions people can act on.",
-    "tagline": "B.Tech CSE student. Python, SQL and Tableau for the analysis, Figma and Android for making the results easy to use.",
+    "role": "B.Tech CSE student, Haridwar",
+    "headline": "Aspiring Data Analyst building dashboards and tools people can act on.",
+    "bio": "I clean and analyze data with Python, SQL and Tableau, then design the interface so the result is easy to read. Currently building my machine learning foundation with PyTorch.",
     "location": "Haridwar, Uttarakhand, India",
     "email": "anshkumar8041@gmail.com",
     "linkedin": "https://www.linkedin.com/in/ansh-kumar-9b9000303",
     "github": "https://github.com/anshongit",
-    "show_phone": False,            # set True to show the number below
+    "show_phone": False,
     "phone": "+91 63970 02697",
 }
 
-# live / repo: to be add later
+# Paste URLs into live / repo to show the Live Demo / GitHub buttons.
 PROJECTS = [
     {
-        "slug": "education-cost-calculator",
-        "title": "Education Cost Calculator",
-        "period": "Nov 2026",
-        "role": "Team lead, 7th-semester mini project (team of 4)",
-        "summary": "A live web app that estimates education costs and loan repayments, built in Python and Streamlit.",
-        "stack": ["Python", "Streamlit", "Git", "GitHub", "Streamlit Community Cloud"],
-        "live": "https://anshongit-education-cost-calculator-app-dmuke2.streamlit.app/",
-        "repo": "",
+        "slug": "education-cost-calculator", "title": "Education Cost Calculator",
+        "period": "Nov 2026", "metric": "Team of 4 · Live",
+        "problem": "Estimating what an education costs and how a loan for it is repaid is hard to do by hand.",
+        "result": "A live Streamlit app, led by me, with the loan logic kept separate from the interface so it is easy to update.",
+        "stack": ["Python", "Streamlit", "Git", "GitHub"], "live": "", "repo": "",
     },
     {
-        "slug": "analytical-user-dashboard",
-        "title": "Comprehensive Analytical User Dashboard",
-        "period": "Apr 2026",
-        "role": "Solo project",
-        "summary": "An interactive Tableau dashboard that surfaces demographic trends and behavioral patterns across 51,000+ user records.",
-        "stack": ["Tableau", "Excel", "SQL"],
-        "live": "",
-        "repo": "",
+        "slug": "analytical-user-dashboard", "title": "Analytical User Dashboard",
+        "period": "Apr 2026", "metric": "51,000+ records",
+        "problem": "A large set of raw user records was hard for teams to explore.",
+        "result": "An interactive Tableau dashboard with filters and drill-downs that surfaces demographic and behavioral patterns.",
+        "stack": ["Tableau", "Excel", "SQL"], "live": "", "repo": "",
     },
     {
-        "slug": "shoppinglistapp",
-        "title": "ShoppingListApp",
-        "period": "Aug - Oct 2025",
-        "role": "Solo project",
-        "summary": "A native Android e-commerce app built from Figma wireframes into production-ready Jetpack Compose screens.",
-        "stack": ["Kotlin", "Jetpack Compose", "Material Design 3", "Gradle", "Figma"],
-        "live": "",
-        "repo": "",
+        "slug": "shoppinglistapp", "title": "ShoppingListApp",
+        "period": "2026", "metric": "Completed",
+        "problem": "Keeping a shopping list on your phone.",
+        "result": "A complete native Android app, designed and built end to end.",
+        "stack": ["Kotlin", "Android"], "live": "", "repo": "",
     },
     {
-        "slug": "tourist_destinations_website_design",
-        "title": "Tourist destinations website design",
-        "period": "May 2026",
-        "role": "Design practice",
-        "summary": "Multiple web pages designed in Figma by applying modern UI/UX principles.",
-        "stack": ["Figma", "UI", "UX"],
-        "live": "",
-        "repo": "",
+        "slug": "travel-destinations-website", "title": "Travel Destinations Website",
+        "period": "May 2026", "metric": "Figma design",
+        "problem": "Helping visitors browse and explore travel destinations online.",
+        "result": "A multi-page website design created in Figma using modern UI/UX principles.",
+        "stack": ["Figma", "UI/UX"],
+        "design": "https://www.figma.com/design/Ws96oYHEuQ3HkTyhRut6Hb?node-id=0-1",
+        "live": "", "repo": "",
+    },
+    {
+        "slug": "food-app", "title": "Food App",
+        "period": "UI/UX design", "metric": "Figma design",
+        "problem": "Giving users a clear and easy way to use a food app.",
+        "result": "An app interface designed end to end in Figma.",
+        "stack": ["Figma", "UI/UX"],
+        "design": "https://www.figma.com/design/3HB7cFh7CK7Zl9W8eJWpmy?node-id=0-1",
+        "live": "", "repo": "",
     },
 ]
 
 SKILLS = {
-    "Data and analytics": ["Python", "Pandas", "NumPy", "SQL", "Power BI", "Tableau", "Google BigQuery", "Excel", "Data visualization"],
-    "Machine learning": ["PyTorch (building foundation)", "Jupyter Notebook", "Google Colab"],
-    "Design": ["Figma", "UI/UX design", "Prototyping"],
-    "Development and tools": ["Streamlit", "Kotlin", "Jetpack Compose", "Git", "GitHub", "VS Code", "Android Studio"],
+    "Languages": ["Python", "SQL", "Kotlin"],
+    "Data & ML": ["Pandas", "NumPy", "PyTorch (learning)", "Power BI", "Tableau", "Google BigQuery", "Excel", "Jupyter"],
+    "Web & Mobile": ["Streamlit", "Jetpack Compose", "Material Design 3", "Android", "Figma"],
+    "Tools & Cloud": ["Git", "GitHub", "VS Code", "Streamlit Cloud", "Google Colab"],
 }
+
+METRICS = [
+    ("51,000+", "user records analyzed"),
+    ("8", "certifications earned"),
+    ("4", "person team led"),
+    ("Live", "app on Streamlit Cloud"),
+]
 
 CERTS = [
     ("Master Figma: The Ultimate UI/UX Design Tool", "Physics Wallah", "May 2026"),
