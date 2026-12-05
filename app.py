@@ -72,55 +72,33 @@ nav_links = "".join(
     f'<span class="portfolio-nav-label">{escape(label)}</span></a>'
     for label, target, icon in nav_items
 )
-stack_pills = "".join(
-    f'<span class="portfolio-stack-pill">{escape(item)}</span>'
-    for item in ("Python", "SQL", "Tableau", "BigQuery", "PyTorch")
-)
-sidebar_social_links = [
-    ("GitHub", PROFILE["github"], ICONS["GitHub"], True),
-    ("LinkedIn", PROFILE["linkedin"], ICONS["LinkedIn"], True),
-    ("Email", f'mailto:{PROFILE["email"]}', ICONS["Email"], False),
-]
+sidebar_links = "".join(
+    f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{ICONS[name]}<span>{name}</span></a>'
+    for name, url in (("GitHub", PROFILE["github"]), ("LinkedIn", PROFILE["linkedin"]))
+) + f'<a href="mailto:{escape(PROFILE["email"], quote=True)}">{ICONS["Email"]}<span>Email</span></a>'
+
 with st.sidebar:
     html(
         '<div class="portfolio-sidebar-main">'
-        f'<a class="portfolio-brand" href="#top" aria-label="{escape(PROFILE["name"])} — overview">'
+        f'<a class="portfolio-brand" href="#top" aria-label="{escape(PROFILE["name"])} overview">'
         f'<span class="portfolio-monogram" aria-hidden="true">{escape(initials)}</span>'
-        '<span class="portfolio-brand-copy"><span class="portfolio-brand-label">PORTFOLIO</span>'
-        f'<span class="portfolio-brand-name">{escape(PROFILE["name"])}</span></span></a>'
-        '<p class="portfolio-nav-heading">Explore</p>'
-        f'<nav class="portfolio-nav" aria-label="Portfolio sections">{nav_links}</nav>'
-        '<div class="portfolio-stack"><p class="portfolio-stack-heading">Tech stack</p>'
-        f'<div class="portfolio-stack-pills">{stack_pills}</div></div>'
+        '<span class="portfolio-brand-copy">'
+        f'<span class="portfolio-brand-name">{escape(PROFILE["name"])}</span>'
+        '<span class="portfolio-brand-role">Data analytics student</span></span></a>'
+        f'<nav class="portfolio-nav" aria-label="Portfolio sections">{nav_links}</nav></div>'
     )
     with st.container(key="portfolio-sidebar-bottom"):
-        with st.container(key="portfolio-action-row"):
-            action_columns = st.columns(4 if resume.exists() else 3, gap="small")
-            for index, (label, url, icon, new_tab) in enumerate(sidebar_social_links):
-                attributes = ' target="_blank" rel="noopener noreferrer"' if new_tab else ""
-                with action_columns[index]:
-                    html(
-                        f'<a class="portfolio-action-link" href="{escape(url, quote=True)}" '
-                        f'aria-label="{escape(label, quote=True)}" title="{escape(label, quote=True)}"{attributes}>'
-                        f'{icon}<span class="portfolio-sr-only">{escape(label)}</span></a>'
-                    )
-            if resume.exists():
-                with action_columns[3]:
-                    st.download_button(
-                        "Resume PDF",
-                        resume.read_bytes(),
-                        file_name="Ansh_Kumar_Resume.pdf",
-                        mime="application/pdf",
-                        icon=":material/download:",
-                        help="Download resume PDF",
-                        key="sidebar_resume",
-                        use_container_width=True,
-                    )
         html(
             '<div class="portfolio-sidebar-footer"><span class="portfolio-status-dot" aria-hidden="true"></span>'
             '<span><span class="portfolio-status-title">Open to opportunities</span>'
             '<span class="portfolio-status-detail">Data analyst · Data science</span></span></div>'
         )
+        if resume.exists():
+            st.download_button(
+                "Download resume", resume.read_bytes(), file_name="Ansh_Kumar_Resume.pdf",
+                mime="application/pdf", icon=":material/download:", key="sidebar_resume", use_container_width=True,
+            )
+        html(f'<div class="portfolio-social">{sidebar_links}</div>')
 
 # ---------- hero ----------
 def render_analysis_animation() -> None:
