@@ -21,6 +21,7 @@ p{color:var(--muted);line-height:1.7}
 .hero{padding:5rem 0 1rem}
 .eyebrow{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:.9rem;margin:0 0 1rem}
 .hero h1{font-size:clamp(2.1rem,5vw,3.7rem);line-height:1.1;letter-spacing:-.03em;font-weight:700;max-width:20ch;margin:0 0 1.2rem;padding:0}
+.aspiration{font-size:1.1rem;max-width:58ch;color:var(--accent);margin:-.3rem 0 1rem}
 .bio{font-size:1.1rem;max-width:58ch}
 .pills{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0}
 .stApp a.pill{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .95rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:500;transition:all .2s ease}

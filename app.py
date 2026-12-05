@@ -94,7 +94,8 @@ hero_copy, hero_art = st.columns([1.5, 1], vertical_alignment="center")
 with hero_copy:
     html(
         f'<section id="top" class="hero"><p>{escape(PROFILE["name"])}</p><p class="eyebrow">{escape(PROFILE["role"])}</p>'
-        f'<h1>{escape(PROFILE["headline"])}</h1><p class="bio">{escape(PROFILE["bio"])}</p>'
+        f'<h1>{escape(PROFILE["headline"])}</h1><p class="aspiration">{escape(PROFILE["aspiration"])}</p>'
+        f'<p class="bio">{escape(PROFILE["bio"])}</p>'
         f'<div class="acts"><a class="act primary" href="mailto:{escape(PROFILE["email"])}">Contact me</a></div></section>'
     )
 with hero_art:
@@ -171,7 +172,7 @@ html(
     f'<div class="card"><h4>Education</h4>{rows(EDUCATION)}</div></div>'
 )
 
-# ---------- contact ----------
+# ---------- contacts ----------
 html('<h2 id="contact" class="sec">Contact</h2>')
 st.write("Hiring for a data analyst or data science internship? Email is the fastest way to reach me.")
 html(pills)
