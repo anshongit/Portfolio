@@ -1,6 +1,16 @@
 [theme]
 base = "dark"
 primaryColor = "#3B82F6"
-backgroundColor = "#0A0A0C"
-secondaryBackgroundColor = "#121216"
+backgroundColor = "#0B0D12"
+secondaryBackgroundColor = "#11141D"
 textColor = "#F4F4F5"
+
+[theme.sidebar]
+backgroundColor = "#0B0D12"
+secondaryBackgroundColor = "#11141D"
+textColor = "#F4F4F5"
+codeBackgroundColor = "#11141D"
+codeTextColor = "#F4F4F5"
+borderColor = "#252A36"
+primaryColor = "#3B82F6"
+linkColor = "#93C5FD"

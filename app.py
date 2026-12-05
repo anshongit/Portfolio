@@ -8,7 +8,7 @@ import streamlit as st
 from data import CERTS, EDUCATION, METRICS, PROFILE, PROJECTS, SKILLS
 
 ROOT = Path(__file__).parent
-st.set_page_config(page_title=f"{PROFILE['name']} | Portfolio", page_icon="🪐", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title=f"{PROFILE['name']} | Portfolio", page_icon="🪐", layout="wide", initial_sidebar_state="auto")
 
 
 def read(rel: str) -> str:
@@ -38,7 +38,8 @@ ICONS = {
 }
 SOCIAL = [("GitHub", PROFILE["github"]), ("LinkedIn", PROFILE["linkedin"]), ("Email", f"mailto:{PROFILE['email']}")]
 pills = '<div class="pills">' + "".join(
-    f'<a class="pill" href="{u}" target="_blank" rel="noopener">{ICONS[n]}{n}</a>' for n, u in SOCIAL
+    f'<a class="pill" href="{escape(u, quote=True)}" target="_blank" rel="noopener noreferrer">'
+    f'{ICONS[n]}{escape(n)}</a>' for n, u in SOCIAL
 ) + "</div>"
 
 resume = ROOT / "assets" / "Ansh_Kumar_Resume_v2.pdf"
@@ -46,18 +47,80 @@ resume = ROOT / "assets" / "Ansh_Kumar_Resume_v2.pdf"
 
 def resume_button(key: str) -> None:
     if resume.exists():
-        st.download_button("Download Resume", resume.read_bytes(), file_name="Ansh_Kumar_Resume.pdf", mime="application/pdf", key=key)
+        st.download_button("View resume", resume.read_bytes(), file_name="Ansh_Kumar_Resume.pdf", mime="application/pdf", key=key)
 
 
-# ---------- top bar ----------
+# ---------- sidebar navigation ----------
 initials = "".join(w[0] for w in PROFILE["name"].split()).upper()
-nav_column = st.columns([1])[0]
-with nav_column:
+nav_items = (
+    ("Overview", "top", "overview"),
+    ("Projects", "projects", "projects"),
+    ("Skills", "skills", "skills"),
+    ("Credentials", "credentials", "credentials"),
+    ("Contact", "contact", "contact"),
+)
+nav_icons = {
+    "overview": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg>',
+    "projects": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+    "skills": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M16 6h4v4"/></svg>',
+    "credentials": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4-8 4V5a2 2 0 0 1 2-2Z"/><path d="M9 8h6m-6 4h6"/></svg>',
+    "contact": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+}
+nav_links = "".join(
+    f'<a class="portfolio-nav-link" href="#{escape(target, quote=True)}">'
+    f'<span class="portfolio-nav-icon" aria-hidden="true">{nav_icons[icon]}</span>'
+    f'<span class="portfolio-nav-label">{escape(label)}</span></a>'
+    for label, target, icon in nav_items
+)
+stack_pills = "".join(
+    f'<span class="portfolio-stack-pill">{escape(item)}</span>'
+    for item in ("Python", "SQL", "Tableau", "BigQuery", "PyTorch")
+)
+sidebar_social_links = [
+    ("GitHub", PROFILE["github"], ICONS["GitHub"], True),
+    ("LinkedIn", PROFILE["linkedin"], ICONS["LinkedIn"], True),
+    ("Email", f'mailto:{PROFILE["email"]}', ICONS["Email"], False),
+]
+with st.sidebar:
     html(
-        f'<nav class="topnav" aria-label="Sections"><a class="logo" href="#top">{initials}</a>'
-        '<a href="#projects">Projects</a><a href="#skills">Skills</a>'
-        '<a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>'
+        '<div class="portfolio-sidebar-main">'
+        f'<a class="portfolio-brand" href="#top" aria-label="{escape(PROFILE["name"])} — overview">'
+        f'<span class="portfolio-monogram" aria-hidden="true">{escape(initials)}</span>'
+        '<span class="portfolio-brand-copy"><span class="portfolio-brand-label">PORTFOLIO</span>'
+        f'<span class="portfolio-brand-name">{escape(PROFILE["name"])}</span></span></a>'
+        '<p class="portfolio-nav-heading">Explore</p>'
+        f'<nav class="portfolio-nav" aria-label="Portfolio sections">{nav_links}</nav>'
+        '<div class="portfolio-stack"><p class="portfolio-stack-heading">Tech stack</p>'
+        f'<div class="portfolio-stack-pills">{stack_pills}</div></div>'
     )
+    with st.container(key="portfolio-sidebar-bottom"):
+        with st.container(key="portfolio-action-row"):
+            action_columns = st.columns(4 if resume.exists() else 3, gap="small")
+            for index, (label, url, icon, new_tab) in enumerate(sidebar_social_links):
+                attributes = ' target="_blank" rel="noopener noreferrer"' if new_tab else ""
+                with action_columns[index]:
+                    html(
+                        f'<a class="portfolio-action-link" href="{escape(url, quote=True)}" '
+                        f'aria-label="{escape(label, quote=True)}" title="{escape(label, quote=True)}"{attributes}>'
+                        f'{icon}<span class="portfolio-sr-only">{escape(label)}</span></a>'
+                    )
+            if resume.exists():
+                with action_columns[3]:
+                    st.download_button(
+                        "Resume PDF",
+                        resume.read_bytes(),
+                        file_name="Ansh_Kumar_Resume.pdf",
+                        mime="application/pdf",
+                        icon=":material/download:",
+                        help="Download resume PDF",
+                        key="sidebar_resume",
+                        use_container_width=True,
+                    )
+        html(
+            '<div class="portfolio-sidebar-footer"><span class="portfolio-status-dot" aria-hidden="true"></span>'
+            '<span><span class="portfolio-status-title">Open to opportunities</span>'
+            '<span class="portfolio-status-detail">Data analyst · Data science</span></span></div>'
+        )
 
 # ---------- hero ----------
 def render_analysis_animation() -> None:

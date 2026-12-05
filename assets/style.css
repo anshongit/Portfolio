@@ -1,20 +1,92 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-:root{--bg:#0A0A0C;--card:#121216;--ink:#F4F4F5;--muted:#A1A1AA;--accent:#3B82F6;--line:rgba(255,255,255,.08)}
+:root{--bg:#0B0D12;--card:#11141D;--ink:#F4F4F5;--muted:#A1A1AA;--accent:#3B82F6;--line:rgba(255,255,255,.08)}
 html,[data-testid="stMain"]{scroll-behavior:smooth}
 [id]{scroll-margin-top:5rem}
 .stApp{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif}
-#MainMenu,footer,[data-testid="stSidebar"],[data-testid="stSidebarCollapsedControl"],[data-testid="stExpandSidebarButton"],[data-testid="stDecoration"],[data-testid="stToolbar"]{display:none!important}
-[data-testid="stHeader"]{background:transparent;height:0;pointer-events:none}
+#MainMenu,footer,[data-testid="stDecoration"],[data-testid="stAppDeployButton"]{display:none!important}
+[data-testid="stHeader"]{background:transparent}
 .block-container{max-width:1100px;padding:0 1.5rem 6rem!important}
 h1,h2,h3,h4{font-family:'Inter',sans-serif;color:var(--ink)}
 p{color:var(--muted);line-height:1.7}
 .mono,.tag,.badge{font-family:'JetBrains Mono',monospace}
-[data-testid="stLayoutWrapper"]:has(.topnav){position:sticky;top:0;z-index:100;margin:0 -1.5rem;padding:.9rem 1.5rem;background:var(--bg);backdrop-filter:blur(12px);box-shadow:0 10px 24px rgba(0,0,0,.24)}
-.topnav{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
-@media (max-width:560px){.topnav{gap:.5rem}}
-.stApp .topnav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem;transition:all .2s ease}
-.stApp .topnav a:hover,.stApp .topnav a:focus-visible{color:var(--accent);outline:none}
-.stApp .topnav a.logo{color:var(--ink);font-weight:700;font-family:'JetBrains Mono',monospace}
+/* Keep Streamlit's sidebar controls usable while quieting its default chrome. */
+[data-testid="stSidebar"]{background:#0B0D12;border-right:1px solid rgba(255,255,255,.07)}
+[data-testid="stSidebarHeader"]{box-sizing:border-box;height:2.25rem;min-height:2.25rem;padding:.15rem .4rem 0}
+[data-testid="stSidebarContent"]{padding:0 .75rem .75rem}
+[data-testid="stSidebarUserContent"]{box-sizing:border-box;height:calc(100vh - 5.2rem);min-height:0;overflow-y:auto;padding-top:.25rem}
+[data-testid="stSidebar"] [data-testid="stBaseButton-headerNoPadding"]{border:0!important;background:transparent!important;box-shadow:none!important;color:var(--muted)!important}
+[data-testid="stSidebar"] [data-testid="stBaseButton-headerNoPadding"]:hover{background:rgba(255,255,255,.06)!important;color:var(--ink)!important}
+
+/* Sidebar hierarchy and viewport-height layout. */
+[data-testid="stSidebarUserContent"]>div{height:100%}
+[data-testid="stSidebarUserContent"]>div>[data-testid="stVerticalBlock"]{box-sizing:border-box;display:flex;height:100%;min-height:100%;flex-direction:column;justify-content:space-between}
+[data-testid="stSidebarUserContent"]>div>[data-testid="stVerticalBlock"]>[data-testid="stElementContainer"]:has(.st-key-portfolio-sidebar-bottom){margin-top:auto}
+.portfolio-sidebar-main{display:flex;flex-direction:column}
+.portfolio-sidebar-main a.portfolio-brand{display:flex;align-items:center;gap:.85rem;margin-bottom:1.35rem;padding:.35rem .25rem 1.25rem;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.portfolio-monogram{position:relative;display:grid;place-items:center;flex:0 0 3rem;height:3rem;overflow:hidden;border:1px solid rgba(59,130,246,.4);border-radius:1rem;background:linear-gradient(145deg,rgba(59,130,246,.24),rgba(59,130,246,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.2);color:#BFDBFE;font:600 .88rem 'JetBrains Mono',monospace}
+.portfolio-brand-copy,.portfolio-status-title,.portfolio-status-detail{display:block}
+.portfolio-brand-label,.portfolio-stack-heading{color:#93C5FD;font:500 .65rem 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+.portfolio-brand-name{display:block;margin-top:.18rem;color:var(--ink);font-size:.98rem;font-weight:600;letter-spacing:-.02em}
+.portfolio-nav-heading{display:flex;align-items:center;gap:.65rem;margin:0 0 .6rem .35rem;color:var(--muted);font:500 .65rem 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+.portfolio-nav-heading:after{height:1px;flex:1;background:var(--line);content:""}
+.portfolio-nav{display:grid;gap:.2rem}
+
+/* Borderless links use the blue rail and tint only for the current section. */
+.portfolio-nav a.portfolio-nav-link{position:relative;display:flex;align-items:center;gap:.75rem;min-height:2.7rem;padding:.34rem .7rem;overflow:hidden;border:0;border-radius:.7rem;background:transparent;color:var(--muted);font-size:.88rem;font-weight:500;letter-spacing:-.01em;text-decoration:none;transition:background .18s ease,color .18s ease,transform .18s ease}
+.portfolio-nav a.portfolio-nav-link:before{position:absolute;top:22%;bottom:22%;left:0;width:3px;border-radius:0 3px 3px 0;background:#3B82F6;content:"";opacity:0;transform:scaleY(.65);transition:opacity .18s ease,transform .18s ease}
+.portfolio-nav-icon{display:grid;place-items:center;flex:0 0 1.85rem;width:1.85rem;height:1.85rem;border-radius:.6rem;color:#85858F;transition:background .18s ease,color .18s ease}
+.portfolio-nav-icon svg{display:block;width:1.05rem;height:1.05rem}
+.portfolio-nav-label{position:relative}
+.portfolio-nav a.portfolio-nav-link:hover{background:rgba(255,255,255,.035);color:var(--ink)}
+.portfolio-nav a.portfolio-nav-link:hover .portfolio-nav-icon{color:#BFDBFE}
+.portfolio-nav a.portfolio-nav-link:focus-visible,.portfolio-sidebar-main a.portfolio-brand:focus-visible,.portfolio-action-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.portfolio-nav a.portfolio-nav-link[aria-current="page"],
+.stApp:not(:has(:target)) .portfolio-nav a.portfolio-nav-link[href="#top"],
+.stApp:has(#top:target) .portfolio-nav a.portfolio-nav-link[href="#top"],
+.stApp:has(#projects:target) .portfolio-nav a.portfolio-nav-link[href="#projects"],
+.stApp:has(#skills:target) .portfolio-nav a.portfolio-nav-link[href="#skills"],
+.stApp:has(#credentials:target) .portfolio-nav a.portfolio-nav-link[href="#credentials"],
+.stApp:has(#contact:target) .portfolio-nav a.portfolio-nav-link[href="#contact"]{background:rgba(59,130,246,.12);color:#F4F4F5}
+.portfolio-nav a.portfolio-nav-link[aria-current="page"]:before,
+.stApp:not(:has(:target)) .portfolio-nav a.portfolio-nav-link[href="#top"]:before,
+.stApp:has(#top:target) .portfolio-nav a.portfolio-nav-link[href="#top"]:before,
+.stApp:has(#projects:target) .portfolio-nav a.portfolio-nav-link[href="#projects"]:before,
+.stApp:has(#skills:target) .portfolio-nav a.portfolio-nav-link[href="#skills"]:before,
+.stApp:has(#credentials:target) .portfolio-nav a.portfolio-nav-link[href="#credentials"]:before,
+.stApp:has(#contact:target) .portfolio-nav a.portfolio-nav-link[href="#contact"]:before{opacity:1;transform:scaleY(1)}
+.portfolio-nav a.portfolio-nav-link[aria-current="page"] .portfolio-nav-icon,
+.stApp:not(:has(:target)) .portfolio-nav a.portfolio-nav-link[href="#top"] .portfolio-nav-icon,
+.stApp:has(#top:target) .portfolio-nav a.portfolio-nav-link[href="#top"] .portfolio-nav-icon,
+.stApp:has(#projects:target) .portfolio-nav a.portfolio-nav-link[href="#projects"] .portfolio-nav-icon,
+.stApp:has(#skills:target) .portfolio-nav a.portfolio-nav-link[href="#skills"] .portfolio-nav-icon,
+.stApp:has(#credentials:target) .portfolio-nav a.portfolio-nav-link[href="#credentials"] .portfolio-nav-icon,
+.stApp:has(#contact:target) .portfolio-nav a.portfolio-nav-link[href="#contact"] .portfolio-nav-icon{color:#F4F4F5}
+
+/* Compact, low-contrast technology chips. */
+.portfolio-stack{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.portfolio-stack-heading{margin:0 0 .65rem .35rem;color:var(--muted)}
+.portfolio-stack-pills{display:flex;flex-wrap:wrap;gap:.38rem}
+.portfolio-stack-pill{padding:.25rem .52rem;border:1px solid rgba(255,255,255,.055);border-radius:999px;background:#11141D;color:#A1A1AA;font:400 .65rem 'JetBrains Mono',monospace;white-space:nowrap}
+
+/* Icon-only links remain clearly named for assistive technology. */
+.st-key-portfolio-sidebar-bottom [data-testid="stVerticalBlock"]{gap:.65rem}
+.st-key-portfolio-action-row .stHorizontalBlock{flex-wrap:nowrap!important;gap:.4rem!important}
+.st-key-portfolio-action-row [data-testid="stColumn"]{width:0!important;min-width:0!important;max-width:100%!important;flex:1 1 0%!important;padding:0!important}
+.portfolio-action-link,.st-key-portfolio-action-row [data-testid="stLinkButton"] a,.st-key-portfolio-action-row [data-testid="stDownloadButton"] button{box-sizing:border-box;display:grid;place-items:center;width:100%;min-width:0;height:2.55rem;min-height:2.55rem;padding:0!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:.75rem!important;background:rgba(255,255,255,.025)!important;box-shadow:none!important;color:#A1A1AA!important;text-decoration:none;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.portfolio-action-link{flex:1}
+.portfolio-action-link svg{display:block;width:1rem;height:1rem}
+.portfolio-action-link:hover,.st-key-portfolio-action-row [data-testid="stLinkButton"] a:hover,.st-key-portfolio-action-row [data-testid="stDownloadButton"] button:hover{transform:translateY(-2px);border-color:rgba(59,130,246,.35)!important;background:rgba(59,130,246,.12)!important;color:#BFDBFE!important}
+.st-key-portfolio-action-row [data-testid="stLinkButton"] a p,.st-key-portfolio-action-row [data-testid="stDownloadButton"] button p{margin:0!important;font-size:0!important;line-height:0!important}
+.st-key-portfolio-action-row [data-testid="stIconMaterial"]{color:#A1A1AA!important;font-size:1.05rem!important}
+.st-key-portfolio-action-row [data-testid="stLinkButton"] a:hover [data-testid="stIconMaterial"],.st-key-portfolio-action-row [data-testid="stDownloadButton"] button:hover [data-testid="stIconMaterial"]{color:#BFDBFE!important}
+.portfolio-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Availability card and its motion-safe status indicator. */
+.portfolio-sidebar-footer{display:flex;align-items:flex-start;gap:.7rem;padding:.78rem .8rem;border:1px solid rgba(59,130,246,.16);border-radius:.85rem;background:linear-gradient(135deg,rgba(59,130,246,.08),rgba(255,255,255,.015) 70%)}
+.portfolio-status-dot{flex:0 0 .46rem;height:.46rem;margin-top:.24rem;border-radius:50%;background:#34D399;animation:pulse 2.2s ease-out infinite}
+.portfolio-status-title{color:var(--ink);font-size:.76rem;font-weight:600;letter-spacing:-.01em}
+.portfolio-status-detail{margin-top:.16rem;color:var(--muted);font-size:.68rem;line-height:1.4}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.3);opacity:1}50%{box-shadow:0 0 0 5px rgba(52,211,153,0);opacity:.82}}
 [data-testid="stDownloadButton"] button,[data-testid="stLinkButton"] a{background:var(--accent);border:1px solid var(--accent);border-radius:999px;font-weight:600;transition:all .2s ease}
 [data-testid="stDownloadButton"] button *,[data-testid="stLinkButton"] a *{color:#fff!important}
 [data-testid="stDownloadButton"] button:hover,[data-testid="stLinkButton"] a:hover{background:#2563EB;border-color:#2563EB;transform:translateY(-2px)}
@@ -72,6 +144,6 @@ p{color:var(--muted);line-height:1.7}
 @media (max-width:560px){.bento{grid-template-columns:1fr}.span2{grid-column:auto}}
 @media (max-width:900px){.st-key-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.st-key-project-grid>[data-testid="stLayoutWrapper"]:has(.st-key-project-education-cost-calculator){grid-column:span 2;grid-row:auto}}
 @media (max-width:560px){.st-key-project-grid{grid-template-columns:1fr}.st-key-project-grid>[data-testid="stLayoutWrapper"]:has(.st-key-project-education-cost-calculator){grid-column:auto}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .hero{padding-bottom:3.5rem}

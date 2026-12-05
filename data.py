@@ -4,7 +4,7 @@ PROFILE = {
     "name": "Ansh Kumar",
     "role": "B.Tech CSE student, Haridwar",
     "headline": "Data analytics student building dashboards and tools people can act on.",
-    "aspiration": "An aspiring Data Scientist.",
+    "aspiration": "An aspiring Data Scientist...",
     "bio": "I clean and analyze data with Python, SQL and Tableau, then design the interface so the result is easy to read. Currently building my machine learning foundation with PyTorch.",
     "location": "Haridwar, Uttarakhand, India",
     "email": "anshkumar8041@gmail.com",
