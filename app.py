@@ -93,12 +93,12 @@ with st.sidebar:
             '<span><span class="portfolio-status-title">Open to opportunities</span>'
             '<span class="portfolio-status-detail">Data analyst · Data science</span></span></div>'
         )
+        html(f'<div class="portfolio-social">{sidebar_links}</div>')
         if resume.exists():
             st.download_button(
                 "Download resume", resume.read_bytes(), file_name="Ansh_Kumar_Resume.pdf",
                 mime="application/pdf", icon=":material/download:", key="sidebar_resume", use_container_width=True,
             )
-        html(f'<div class="portfolio-social">{sidebar_links}</div>')
 
 # ---------- hero ----------
 def render_analysis_animation() -> None:
