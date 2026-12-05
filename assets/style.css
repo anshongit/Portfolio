@@ -9,9 +9,9 @@ html,[data-testid="stMain"]{scroll-behavior:smooth}
 h1,h2,h3,h4{font-family:'Inter',sans-serif;color:var(--ink)}
 p{color:var(--muted);line-height:1.7}
 .mono,.tag,.badge{font-family:'JetBrains Mono',monospace}
-[data-testid="stLayoutWrapper"]:has(.topnav),[data-testid="stHorizontalBlock"]:has(.topnav){position:sticky;top:0;z-index:100;align-items:center;background:rgba(10,10,12,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-[data-testid="stHorizontalBlock"]:has(.topnav){padding:.7rem 0}
+[data-testid="stLayoutWrapper"]:has(.topnav){position:sticky;top:0;z-index:100;margin:0 -1.5rem;padding:.9rem 1.5rem;background:var(--bg);backdrop-filter:blur(12px);box-shadow:0 10px 24px rgba(0,0,0,.24)}
 .topnav{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
+@media (max-width:560px){.topnav{gap:.5rem}}
 .stApp .topnav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem;transition:all .2s ease}
 .stApp .topnav a:hover,.stApp .topnav a:focus-visible{color:var(--accent);outline:none}
 .stApp .topnav a.logo{color:var(--ink);font-weight:700;font-family:'JetBrains Mono',monospace}
@@ -75,4 +75,3 @@ p{color:var(--muted);line-height:1.7}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .hero{padding-bottom:3.5rem}
-[data-testid="stHorizontalBlock"]:has(.topnav) [data-testid="stDownloadButton"]{display:flex;justify-content:flex-end}

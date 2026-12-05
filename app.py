@@ -46,20 +46,18 @@ resume = ROOT / "assets" / "Ansh_Kumar_Resume_v2.pdf"
 
 def resume_button(key: str) -> None:
     if resume.exists():
-        st.download_button("Resume", resume.read_bytes(), file_name="Ansh_Kumar_Resume.pdf", mime="application/pdf", key=key)
+        st.download_button("Download Resume", resume.read_bytes(), file_name="Ansh_Kumar_Resume.pdf", mime="application/pdf", key=key)
 
 
 # ---------- top bar ----------
 initials = "".join(w[0] for w in PROFILE["name"].split()).upper()
-left, right = st.columns([5, 1.4])
-with left:
+nav_column = st.columns([1])[0]
+with nav_column:
     html(
         f'<nav class="topnav" aria-label="Sections"><a class="logo" href="#top">{initials}</a>'
         '<a href="#projects">Projects</a><a href="#skills">Skills</a>'
         '<a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>'
     )
-with right:
-    resume_button("dl_top")
 
 # ---------- hero ----------
 def render_analysis_animation() -> None:
@@ -95,9 +93,9 @@ with hero_copy:
     html(
         f'<section id="top" class="hero"><p>{escape(PROFILE["name"])}</p><p class="eyebrow">{escape(PROFILE["role"])}</p>'
         f'<h1>{escape(PROFILE["headline"])}</h1><p class="aspiration">{escape(PROFILE["aspiration"])}</p>'
-        f'<p class="bio">{escape(PROFILE["bio"])}</p>'
-        f'<div class="acts"><a class="act primary" href="mailto:{escape(PROFILE["email"])}">Contact me</a></div></section>'
+        f'<p class="bio">{escape(PROFILE["bio"])}</p></section>'
     )
+    resume_button("dl_hero")
 with hero_art:
     render_analysis_animation()
 
