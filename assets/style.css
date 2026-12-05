@@ -72,3 +72,6 @@ p{color:var(--muted);line-height:1.7}
 @media (max-width:900px){.st-key-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.st-key-project-grid>[data-testid="stLayoutWrapper"]:has(.st-key-project-education-cost-calculator){grid-column:span 2;grid-row:auto}}
 @media (max-width:560px){.st-key-project-grid{grid-template-columns:1fr}.st-key-project-grid>[data-testid="stLayoutWrapper"]:has(.st-key-project-education-cost-calculator){grid-column:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.hero{padding-bottom:3.5rem}
+[data-testid="stHorizontalBlock"]:has(.topnav) [data-testid="stDownloadButton"]{display:flex;justify-content:flex-end}

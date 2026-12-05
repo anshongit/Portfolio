@@ -1,4 +1,5 @@
 import base64
+import json
 from html import escape
 from pathlib import Path
 
@@ -61,11 +62,43 @@ with right:
     resume_button("dl_top")
 
 # ---------- hero ----------
-html(
-    f'<section id="top" class="hero"><p>{escape(PROFILE["name"])}</p><p class="eyebrow">{escape(PROFILE["role"])}</p>'
-    f'<h1>{escape(PROFILE["headline"])}</h1><p class="bio">{escape(PROFILE["bio"])}</p>'
-    f'<div class="acts"><a class="act primary" href="mailto:{escape(PROFILE["email"])}">Contact me</a></div></section>'
-)
+def render_analysis_animation() -> None:
+    animation = json.loads(read("assets/data-analysis.json"))
+    animation_json = json.dumps(animation, separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")
+    player_html = (
+        "<!doctype html><html><head><meta charset='utf-8'><style>"
+        "html,body{width:100%;height:100%;margin:0;background:transparent;overflow:hidden}"
+        "body{display:grid;place-items:center}"
+        "#animation{width:min(100%,380px);aspect-ratio:1}"
+        "#animation svg{width:100%;height:100%}"
+        "</style></head><body><div id='animation'></div>"
+        f"<script type='application/json' id='animation-data'>{animation_json}</script>"
+        "<script src='https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js'></script>"
+        "<script>"
+        "const prefersReducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;"
+        "const player=lottie.loadAnimation({container:document.getElementById('animation'),"
+        "renderer:'svg',loop:!prefersReducedMotion,autoplay:!prefersReducedMotion,"
+        "animationData:JSON.parse(document.getElementById('animation-data').textContent)});"
+        "if(prefersReducedMotion)player.goToAndStop(0,true);"
+        "</script></body></html>"
+    )
+    st.iframe(
+        player_html,
+        height=400,
+        tab_index=-1,
+        alt="Animated illustration of data analysis and chart exploration",
+    )
+
+
+hero_copy, hero_art = st.columns([1.5, 1], vertical_alignment="center")
+with hero_copy:
+    html(
+        f'<section id="top" class="hero"><p>{escape(PROFILE["name"])}</p><p class="eyebrow">{escape(PROFILE["role"])}</p>'
+        f'<h1>{escape(PROFILE["headline"])}</h1><p class="bio">{escape(PROFILE["bio"])}</p>'
+        f'<div class="acts"><a class="act primary" href="mailto:{escape(PROFILE["email"])}">Contact me</a></div></section>'
+    )
+with hero_art:
+    render_analysis_animation()
 
 # ---------- projects ----------
 html('<h2 id="projects" class="sec">Projects</h2>')
