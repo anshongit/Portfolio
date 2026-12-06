@@ -88,11 +88,6 @@ with st.sidebar:
         f'<nav class="portfolio-nav" aria-label="Portfolio sections">{nav_links}</nav></div>'
     )
     with st.container(key="portfolio-sidebar-bottom"):
-        html(
-            '<div class="portfolio-sidebar-footer"><span class="portfolio-status-dot" aria-hidden="true"></span>'
-            '<span><span class="portfolio-status-title">Open to opportunities</span>'
-            '<span class="portfolio-status-detail">Data analyst · Data science</span></span></div>'
-        )
         html(f'<div class="portfolio-social">{sidebar_links}</div>')
         if resume.exists():
             st.download_button(
