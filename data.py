@@ -4,7 +4,7 @@ PROFILE = {
     "name": "Ansh Kumar",
     "role": "B.Tech CSE student, Haridwar",
     "headline": "Data analytics student building dashboards and tools people can act on.",
-    "aspiration": "Aiming for Data Analyst and Data Scientist roles.",
+    "aspiration": "Aspiring Data Analyst & AI Engineer. ",
     "bio": "I clean and analyze data with Python, SQL and Tableau, then design the interface so the result is easy to read. Currently building my machine learning foundation with PyTorch.",
     "location": "Haridwar, Uttarakhand, India",
     "email": "anshkumar8041@gmail.com",
@@ -50,7 +50,7 @@ PROJECTS = [
         "period": "2026", "metric": "Completed",
         "problem": "Keeping a shopping list on your phone.",
         "result": "A complete native Android app, designed and built end to end.",
-        "stack": ["Kotlin", "Android"], "live": "", "repo": "",
+        "stack": ["Kotlin", "Jetpack Compose"], "live": "", "repo": "",
     },
     {
         "slug": "travel-destinations-website", "title": "Travel Destinations Website",
@@ -73,10 +73,41 @@ PROJECTS = [
 ]
 
 SKILLS = {
-    "Languages": ["Python", "SQL", "Kotlin"],
-    "Data & ML": ["Pandas", "NumPy", "PyTorch (learning)", "Power BI", "Tableau", "Google BigQuery", "Excel", "Jupyter"],
-    "Web & Mobile": ["Streamlit", "Jetpack Compose", "Material Design 3", "Android", "Figma"],
-    "Tools & Cloud": ["Git", "GitHub", "VS Code", "Streamlit Cloud", "Google Colab", "Claude Code", "Ollama"],
+    "Data & Analytics": [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "SQL",
+        "Google BigQuery",
+        "Power BI",
+        "Tableau",
+        "Excel",
+        "Data Visualization",
+    ],
+    "AI & ML": [
+        "PyTorch (foundation)",
+        "Claude Code (via Ollama)",
+        "AI/ML course (in progress)",
+    ],
+    "Tools & Development": [
+        "Streamlit",
+        "Jupyter",
+        "Google Colab",
+        "Git",
+        "GitHub",
+        "VS Code",
+        "Android Studio",
+        "Kotlin",
+        "Jetpack Compose",
+    ],
+    "Design & Professional": [
+        "Figma",
+        "UI/UX Design",
+        "Prototyping",
+        "Team Leadership",
+        "Communication",
+    ],
+    "Languages": ["English (Advanced)", "Hindi (Proficient)"],
 }
 
 METRICS = [
@@ -98,6 +129,6 @@ CERTS = [
 ]
 
 EDUCATION = [
-    ("B.Tech, Computer Science & Engineering", "Phonics Group of Institutions (VMSBUTU)", "Aug 2023 - Expected 2027"),
+    ("B.Tech in Computer Science & Engineering", "Phonics Group of Institutions (VMSBUTU)", "Aug 2023 - Expected 2027"),
     ("Higher and Senior Secondary, Science", "Holy Ganges Public School", "Apr 2017 - Jun 2023"),
 ]

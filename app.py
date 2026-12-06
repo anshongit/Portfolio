@@ -188,8 +188,17 @@ def metric_tile(i: int) -> str:
     return f'<div class="tile metric"><div class="num mono">{escape(n)}</div><div class="mlabel">{escape(label)}</div></div>'
 
 
-bento = [skill_tile("Languages"), metric_tile(0), metric_tile(1), skill_tile("Data & ML"),
-         skill_tile("Web & Mobile"), skill_tile("Tools & Cloud"), metric_tile(2), metric_tile(3)]
+bento = [
+    skill_tile("Data & Analytics"),
+    skill_tile("AI & ML"),
+    skill_tile("Tools & Development"),
+    skill_tile("Design & Professional"),
+    skill_tile("Languages"),
+    metric_tile(0),
+    metric_tile(1),
+    metric_tile(2),
+    metric_tile(3),
+]
 html('<h2 id="skills" class="sec">Skills</h2><div class="bento">' + "".join(bento) + "</div>")
 
 # ---------- credentials ----------
