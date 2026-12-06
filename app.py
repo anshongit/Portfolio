@@ -42,7 +42,7 @@ pills = '<div class="pills">' + "".join(
     f'{ICONS[n]}{escape(n)}</a>' for n, u in SOCIAL
 ) + "</div>"
 
-resume = ROOT / "assets" / "Ansh_Kumar_Resume_v2.pdf"
+resume = ROOT / "assets" / "Ansh_Kumar_Resume_Data_Analytics.pdf"
 
 
 def resume_button(key: str) -> None:
@@ -97,7 +97,7 @@ with st.sidebar:
         if resume.exists():
             st.download_button(
                 "Download resume", resume.read_bytes(), file_name="Ansh_Kumar_Resume.pdf",
-                mime="application/pdf", icon=":material/download:", key="sidebar_resume", use_container_width=True,
+                mime="application/pdf", icon=":material/download:", key="sidebar_resume", width="stretch",
             )
 
 # ---------- hero ----------

@@ -13,4 +13,4 @@ Built with Python, Markdown and Streamlit.
 | Colours and fonts | `assets/style.css` |
 | Sidebar navigation, core stack and social actions | Markup in `app.py`; styling and anchor-aware active state in `assets/style.css` |
 | Hero animation | `assets/data-analysis.json` |
-| Resume download button | PDF at `assets/Ansh_Kumar_Resume_v2.pdf` |
+| Resume download button | PDF at `assets/Ansh_Kumar_Resume_Data_Analytics.pdf` |

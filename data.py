@@ -39,6 +39,13 @@ PROJECTS = [
         "stack": ["Tableau", "Excel", "SQL"], "live": "", "repo": "",
     },
     {
+        "slug": "customer-data-analysis", "title": "Customer Data Analysis",
+        "period": "Aug 2026", "metric": "50,000+ records",
+        "problem": "Customer data was available, but the business patterns within it were not easy to discover.",
+        "result": "Completed an end-to-end SQL analysis in Google BigQuery to extract customer insights.",
+        "stack": ["Google BigQuery", "SQL"], "live": "", "repo": "",
+    },
+    {
         "slug": "shoppinglistapp", "title": "Shopping List App",
         "period": "2026", "metric": "Completed",
         "problem": "Keeping a shopping list on your phone.",
@@ -69,7 +76,7 @@ SKILLS = {
     "Languages": ["Python", "SQL", "Kotlin"],
     "Data & ML": ["Pandas", "NumPy", "PyTorch (learning)", "Power BI", "Tableau", "Google BigQuery", "Excel", "Jupyter"],
     "Web & Mobile": ["Streamlit", "Jetpack Compose", "Material Design 3", "Android", "Figma"],
-    "Tools & Cloud": ["Git", "GitHub", "VS Code", "Streamlit Cloud", "Google Colab"],
+    "Tools & Cloud": ["Git", "GitHub", "VS Code", "Streamlit Cloud", "Google Colab", "Claude Code", "Ollama"],
 }
 
 METRICS = [
