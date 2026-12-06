@@ -98,6 +98,6 @@ CERTS = [
 ]
 
 EDUCATION = [
-    ("B.Tech, Computer Science & Engineering", "Phonics Group of Institutions (VMSBUT)", "Aug 2023 - Expected 2027"),
+    ("B.Tech, Computer Science & Engineering", "Phonics Group of Institutions (VMSBUTU)", "Aug 2023 - Expected 2027"),
     ("Higher and Senior Secondary, Science", "Holy Ganges Public School", "Apr 2017 - Jun 2023"),
 ]
