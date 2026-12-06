@@ -218,7 +218,7 @@ html(
 # ---------- contacts ----------
 html('<h2 id="contact" class="sec">Contact</h2>')
 html(
-    '<div class="contact-card"><h3>Open to Data Analyst and Data Science internships</h3>'
+    '<div class="contact-card"><h3>Open to Data Analyst and AI Engineer internships</h3>'
     f'<p>Email is the fastest way to reach me.</p>{pills}</div>'
 )
 if PROFILE["show_phone"]:
