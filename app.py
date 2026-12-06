@@ -213,9 +213,13 @@ html(
 
 # ---------- contacts ----------
 html('<h2 id="contact" class="sec">Contact</h2>')
-st.write("Hiring for a data analyst or data science internship? Email is the fastest way to reach me.")
-html(pills)
+html(
+    '<div class="contact-card"><h3>Open to Data Analyst and Data Science internships</h3>'
+    f'<p>Email is the fastest way to reach me.</p>{pills}</div>'
+)
 if PROFILE["show_phone"]:
     st.write(f"Phone: {PROFILE['phone']}")
+
+html(f'<p class="foot">{escape(PROFILE["location"])}. Crafted with Python and Streamlit.</p>')
 
 # html(f'<p class="foot">{escape(PROFILE["location"])}. Built with Python and Streamlit.</p>')

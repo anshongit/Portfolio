@@ -4,7 +4,7 @@ PROFILE = {
     "name": "Ansh Kumar",
     "role": "B.Tech CSE student, Haridwar",
     "headline": "Data analytics student building dashboards and tools people can act on.",
-    "aspiration": "An aspiring Data Scientist...",
+    "aspiration": "Aiming for Data Analyst and Data Scientist roles.",
     "bio": "I clean and analyze data with Python, SQL and Tableau, then design the interface so the result is easy to read. Currently building my machine learning foundation with PyTorch.",
     "location": "Haridwar, Uttarakhand, India",
     "email": "anshkumar8041@gmail.com",
@@ -14,7 +14,7 @@ PROFILE = {
     # "phone": "",
 }
 
-# Paste URLs into live / repo to show the Live Demo / GitHub buttons.
+# URLs into live / repo to show the Live Demo / GitHub buttons.
 PROJECTS = [
     {
         "slug": "education-cost-calculator", "title": "Education Cost Calculator",
