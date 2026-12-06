@@ -189,11 +189,12 @@ def metric_tile(i: int) -> str:
 
 
 bento = [
+    skill_tile("Programming Languages"),
     skill_tile("Data & Analytics"),
     skill_tile("AI & ML"),
     skill_tile("Tools & Development"),
     skill_tile("Design & Professional"),
-    skill_tile("Languages"),
+    skill_tile("Communication Languages"),
     metric_tile(0),
     metric_tile(1),
     metric_tile(2),

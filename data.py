@@ -73,8 +73,11 @@ PROJECTS = [
 ]
 
 SKILLS = {
-    "Data & Analytics": [
+    "Programming Languages": [
         "Python",
+        "Kotlin",
+    ],
+    "Data & Analytics": [
         "Pandas",
         "NumPy",
         "SQL",
@@ -97,7 +100,6 @@ SKILLS = {
         "GitHub",
         "VS Code",
         "Android Studio",
-        "Kotlin",
         "Jetpack Compose",
     ],
     "Design & Professional": [
@@ -107,7 +109,7 @@ SKILLS = {
         "Team Leadership",
         "Communication",
     ],
-    "Languages": ["English (Advanced)", "Hindi (Proficient)"],
+    "Communication Languages": ["English (Advanced)", "Hindi (Proficient)"],
 }
 
 METRICS = [
@@ -129,6 +131,6 @@ CERTS = [
 ]
 
 EDUCATION = [
-    ("B.Tech in Computer Science & Engineering", "Phonics Group of Institutions (VMSBUTU)", "Aug 2023 - Expected 2027"),
+    ("B.Tech in Computer Science and Engineering", "Phonics Group of Institutions (VMSBUTU)", "Aug 2023 - Expected 2027"),
     ("Higher and Senior Secondary, Science", "Holy Ganges Public School", "Apr 2017 - Jun 2023"),
 ]
