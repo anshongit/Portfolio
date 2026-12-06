@@ -219,3 +219,12 @@ iframe{filter:saturate(.85)}
 .contact-card p{margin:0 0 1.2rem;max-width:52ch}
 .contact-card .pills{margin:0}
 .foot{margin:3rem 0 1rem;text-align:center;font-size:.85rem}
+
+/* project grid: 3 columns on desktop, balanced for 1 featured + 5 cards */
+@media (min-width:901px){
+  .st-key-project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* tablet: last card spans the full row so nothing is left alone */
+@media (min-width:561px) and (max-width:900px){
+  .st-key-project-grid>[data-testid="stLayoutWrapper"]:last-child{grid-column:1/-1}
+}
